@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>zxcv | web developer</title>
+
+<link rel="icon" href="favicon.ico">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.halo.min.js"></script>
+
+<style>
+
+/* RESET */
+*,
+::before,
+::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ROOT */
+body {
+    font-family: Inter, Arial;
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* CURSOR GLOW */
+.cursor-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(179,23,239,0.25) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    transition: transform 0.05s linear;
+}
+
+/* BACKGROUND */
+#vantajs {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+/* SECTION */
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* TITLE */
+h1 {
+    font-size: 16vw;
+    text-align: center;
+    margin-top: 50px;
+    animation: fadeIn 1s ease;
+}
+
+/* BUTTONS */
+.btn-group {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    background: rgba(20,20,20,0.8);
+    border: 1px solid #b317ef;
+    color: white;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 20px #b317ef;
+}
+
+/* CARD */
+.info-section {
+    width: 100%;
+    max-width: 900px;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(179,23,239,0.4);
+}
+
+/* COUNTER */
+.downloads-counter {
+    margin: 20px 0;
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #b317ef;
+    font-size: 1.2rem;
+}
+
+.download-number {
+    color: #b317ef;
+}
+
+/* VIDEO */
+.video-container {
+    margin-top: 20px;
+    width: 100%;
+    aspect-ratio: 16/9;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+}
+
+/* LINKS */
+a {
+    color: #b317ef;
+}
+
+/* MOBILE GOD MODE */
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 22vw;
+    }
+
+    button {
+        width: 100%;
+        font-size: 1.1rem;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .info-section {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .downloads-counter {
+        font-size: 1rem;
+    }
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(-30px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="vantajs"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<section>
+
+<h1>zxcv</h1>
+
+<div class="btn-group">
+    <button onclick="window.open('https://discord.gg/dZ2UxrFBBs')">Discord</button>
+
+    <button onclick="
+        const a=document.createElement('a');
+        a.href='https://github.com/gustavofring-ae0/website';
+        a.click();
+    ">Download</button>
+
+    <button onclick="window.open('https://github.com/gustavofring-ae0/website')">GitHub</button>
+</div>
+
+<div class="info-section">
+    <h2>heisenberg</h2>
+
+    <p>Modern web developer focused on performance & clean UI.</p>
+
+    <div class="downloads-counter">
+        Total Members: <span class="download-number">3.67k</span>
+    </div>
+
+    <ul>
+        <li><a href="https://website-pied-three-53.vercel.app/" target="_blank">Website</a></li>
+        <li><a href="https://guns.lol/heisenbergsmokes" target="_blank">Essentials</a></li>
+        <li><a href="https://premiumvault.vercel.app/" target="_blank">Clients</a></li>
+        <li>Close Minecraft launcher if issues occur</li>
+        <li><a href="https://discord.gg/PMxZ4w4qP6" target="_blank">Join Discord</a></li>
+    </ul>
+</div>
+
+<div class="info-section">
+    <h2>Edit by me</h2>
+
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/t4PIryKsIwg" allowfullscreen></iframe>
+    </div>
+</div>
+
+</section>
+
+<script>
+
+/* VANTA */
+VANTA.HALO({
+  el: "#vantajs",
+  mouseControls: true,
+  touchControls: true,
+  baseColor: 0xb317ef,
+  backgroundColor: 0x000000
+});
+
+/* CURSOR GLOW */
+const glow = document.getElementById("cursorGlow");
+
+document.addEventListener("mousemove", e => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+
+/* MOBILE: disable glow (performance) */
+if (window.innerWidth < 768) {
+    glow.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
